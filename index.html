@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>★ VANILLA SURVIVAL [26.4.1] ★ Donut SMP • Superpowers • Casino • MAX ADDDDDDS!</title>
+  <link rel="icon" href="assets/server-icon.png" type="image/png" />
+  <style>
+    :root {
+      --bg-deep: #0d081a;
+      --bg-mid: #170f2e;
+      --bg-card: #1d133a;
+      --bg-card-2: #25174a;
+      --gold: #ffcf40;
+      --gold-bright: #ffe97d;
+      --cyan: #38f2ff;
+      --purple: #c85cff;
+      --green: #2ee88a;
+      --crimson: #ff2448;
+      --crimson-dark: #8c0b24;
+      --text: #f3efff;
+      --muted: #b4a7d6;
+      --border: rgba(255, 207, 64, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(200, 92, 255, 0.18), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(56, 242, 255, 0.14), transparent 35%),
+        radial-gradient(circle at 50% 80%, rgba(255, 36, 72, 0.15), transparent 40%),
+        linear-gradient(180deg, #0b0617 0%, #140c29 50%, #0d071b 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 104px;
+    }
+
+    /* ===== BREAKING AD TICKER ===== */
+    .ad-ticker {
+      background: linear-gradient(90deg, #6e081f, #b51232, #d48911, #b51232, #6e081f);
+      border-bottom: 2px solid var(--gold);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 6px 0;
+      cursor: pointer;
+      user-select: none;
+    }
+    .ad-ticker-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: ticker 26s linear infinite;
+    }
+    .ad-ticker:hover .ad-ticker-track { animation-play-state: paused; }
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* ===== TOP NAVBAR ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(13, 8, 26, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(255, 207, 64, 0.35);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 6px 26px rgba(0, 0, 0, 0.5);
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 1.12rem;
+      letter-spacing: 0.03em;
+    }
+    .nav-brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 2px solid var(--gold);
+      image-rendering: pixelated;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-ad-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ad-earnings-pill {
+      background: linear-gradient(135deg, #103824, #1b5c3b);
+      border: 2px solid var(--green);
+      color: #baffd8;
+      font-weight: 900;
+      font-size: 0.86rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 0 14px rgba(46, 232, 138, 0.3);
+    }
+    .btn-more-ads {
+      background: linear-gradient(135deg, #ff2448, #ff9900);
+      color: #fff;
+      border: 2px solid #ffe97d;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(255, 36, 72, 0.55);
+      animation: pulseBtn 1.5s ease-in-out infinite;
+    }
+    .btn-more-ads:hover { transform: scale(1.06); }
+    .btn-clear-ads {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .btn-clear-ads:hover { color: #fff; background: rgba(255, 36, 72, 0.25); }
+    @keyframes pulseBtn {
+      0%, 100% { box-shadow: 0 0 12px rgba(255, 36, 72, 0.55); }
+      50% { box-shadow: 0 0 24px rgba(255, 207, 64, 0.85); }
+    }
+
+    /* ===== TOP LEADERBOARD AD (728x90) ===== */
+    .leaderboard-wrap {
+      max-width: 960px;
+      margin: 16px auto 12px;
+      padding: 0 14px;
+    }
+    .ad-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #1a0f00;
+      font-size: 0.64rem;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      vertical-align: middle;
+    }
+    .leaderboard-ad {
+      position: relative;
+      background: linear-gradient(110deg, #2d0a1f, #5c0d29, #241047, #613d07);
+      background-size: 250% 250%;
+      animation: gradShift 6s ease infinite;
+      border: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(255, 207, 64, 0.28);
+      transition: transform 0.15s;
+    }
+    .leaderboard-ad:hover { transform: translateY(-2px) scale(1.005); }
+    @keyframes gradShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .lb-left { display: flex; align-items: center; gap: 14px; }
+    .lb-emoji { font-size: 2.3rem; filter: drop-shadow(0 0 8px rgba(255, 207, 64, 0.7)); }
+    .lb-title { font-size: 1.15rem; font-weight: 900; color: var(--gold-bright); }
+    .lb-sub { font-size: 0.88rem; color: #f6e7ff; margin-top: 2px; }
+    .lb-cta {
+      background: linear-gradient(135deg, #2ee88a, #0bb86a);
+      color: #041d10;
+      font-weight: 900;
+      padding: 10px 18px;
+      border-radius: 10px;
+      white-space: nowrap;
+      border: 2px solid #c3ffe0;
+      box-shadow: 0 0 16px rgba(46, 232, 138, 0.45);
+    }
+
+    /* ===== 3-COLUMN PAGE SHELL WITH STICKY SIDEBAR ADS ===== */
+    .page-grid {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 12px 14px 30px;
+      display: grid;
+      grid-template-columns: 185px minmax(0, 1fr) 185px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .ad-rail {
+      position: sticky;
+      top: 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sky-ad {
+      background: linear-gradient(180deg, #231144 0%, #3a0d2c 55%, #1c1038 100%);
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .sky-ad:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 0 24px rgba(255, 207, 64, 0.45);
+    }
+    .sky-ad.crimson {
+      background: linear-gradient(180deg, #3c0618 0%, #7d0c24 55%, #2a0718 100%);
+      border-color: var(--crimson);
+    }
+    .sky-ad.cyan {
+      background: linear-gradient(180deg, #092742 0%, #104966 55%, #0c1f3a 100%);
+      border-color: var(--cyan);
+    }
+    .sky-ad.emerald {
+      background: linear-gradient(180deg, #0b3321 0%, #155c38 55%, #0a291a 100%);
+      border-color: var(--green);
+    }
+    .sky-ad img.pixel-art {
+      width: 112px;
+      height: 112px;
+      image-rendering: pixelated;
+      margin: 6px auto;
+      display: block;
+      filter: drop-shadow(0 0 12px rgba(255, 207, 64, 0.6));
+    }
+    .sky-ad h4 {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+      margin: 6px 0 4px;
+      line-height: 1.2;
+    }
+    .sky-ad p {
+      font-size: 0.78rem;
+      color: #f0e4ff;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+    .sky-cta {
+      display: inline-block;
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), #ff9900);
+      color: #1f0e00;
+      font-weight: 900;
+      font-size: 0.8rem;
+      padding: 7px 8px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      animation: flashCta 1.8s infinite;
+    }
+    @keyframes flashCta {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.25); }
+    }
+    .jackpot-num {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--green);
+      text-shadow: 0 0 10px rgba(46, 232, 138, 0.7);
+      margin: 4px 0 8px;
+    }
+    .adsense-slot {
+      border: 2px dashed rgba(255, 207, 64, 0.45);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* ===== MAIN CONTENT COLUMN ===== */
+    .main-col { display: flex; flex-direction: column; gap: 22px; }
+
+    .card {
+      background: linear-gradient(160deg, rgba(31, 20, 62, 0.95), rgba(20, 13, 42, 0.95));
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 26px;
+      align-items: center;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(255, 207, 64, 0.14), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(200, 92, 255, 0.18), transparent 45%),
+        linear-gradient(145deg, #211347, #140b2c);
+      border: 2px solid rgba(255, 207, 64, 0.55);
+    }
+    .hero-art {
+      width: 100%;
+      border-radius: 18px;
+      border: 3px solid var(--gold);
+      box-shadow: 0 0 34px rgba(255, 207, 64, 0.38);
+      animation: floatY 3.6s ease-in-out infinite;
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .pill-green { background: rgba(46, 232, 138, 0.18); color: var(--green); border: 1px solid var(--green); }
+    .pill-gold { background: rgba(255, 207, 64, 0.18); color: var(--gold); border: 1px solid var(--gold); }
+    .pill-cyan { background: rgba(56, 242, 255, 0.16); color: var(--cyan); border: 1px solid var(--cyan); }
+    .pill-crimson { background: rgba(255, 36, 72, 0.22); color: #ff7a92; border: 1px solid var(--crimson); }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.08;
+      background: linear-gradient(90deg, #ffe97d, #ffcf40, #38f2ff, #c85cff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .hero p.lead {
+      color: #e3daf8;
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .ip-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #0b0618;
+      border: 2px solid var(--cyan);
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 0 22px rgba(56, 242, 255, 0.22);
+      margin-bottom: 14px;
+    }
+    .ip-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--cyan);
+      flex: 1;
+      min-width: 180px;
+    }
+    .btn-copy {
+      background: linear-gradient(135deg, var(--gold), #ff9900);
+      color: #1c0c00;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.14s;
+    }
+    .btn-copy:hover { transform: scale(1.04); }
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .status-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      margin-right: 6px;
+    }
+    .banner-strip {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .banner-strip img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 18px rgba(255, 207, 64, 0.25);
+    }
+
+    /* ===== SECTION HEADINGS ===== */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .sec-head h2 {
+      font-size: 1.48rem;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    /* ===== VAMPIRE EXCALIBUR SPOTLIGHT ===== */
+    .mythic-box {
+      background:
+        radial-gradient(circle at 20% 50%, rgba(255, 36, 72, 0.25), transparent 50%),
+        radial-gradient(circle at 85% 40%, rgba(255, 207, 64, 0.2), transparent 50%),
+        linear-gradient(135deg, #270716, #1b0b29, #291408);
+      border: 3px solid var(--crimson);
+      box-shadow: 0 0 36px rgba(255, 36, 72, 0.28);
+    }
+    .mythic-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .sword-pedestal {
+      background: radial-gradient(circle, rgba(255, 36, 72, 0.32), rgba(16, 7, 26, 0.92) 72%);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+    .sword-pedestal img {
+      width: 176px;
+      height: 176px;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 0 18px rgba(255, 60, 80, 0.8));
+      animation: floatY 2.8s ease-in-out infinite;
+    }
+    .stat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+    .stat-chip {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 207, 64, 0.45);
+      color: var(--gold-bright);
+      padding: 6px 11px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+    .btn-pack {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--crimson), #ff8800);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 900;
+      padding: 10px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--gold-bright);
+      box-shadow: 0 0 18px rgba(255, 36, 72, 0.45);
+    }
+
+    /* ===== IN-FEED AD GRID (3x 300x250 FUNNY MINECRAFT ADS!) ===== */
+    .ad-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .meme-ad {
+      border-radius: 16px;
+      padding: 16px;
+      cursor: pointer;
+      position: relative;
+      border: 2px solid var(--gold);
+      transition: transform 0.16s, box-shadow 0.16s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .meme-ad:hover {
+      transform: translateY(-4px) rotate(-0.5deg);
+      box-shadow: 0 0 26px rgba(255, 207, 64, 0.45);
+    }
+    .meme-ad.a1 { background: linear-gradient(145deg, #3c1406, #6b240b); border-color: #ff9900; }
+    .meme-ad.a2 { background: linear-gradient(145deg, #0b3324, #125e42); border-color: var(--green); }
+    .meme-ad.a3 { background: linear-gradient(145deg, #1b0b42, #46126b); border-color: var(--purple); }
+    .meme-ad h3 { font-size: 1.04rem; font-weight: 900; color: #fff; line-height: 1.25; }
+    .meme-ad p { font-size: 0.84rem; color: #f5ecff; line-height: 1.4; }
+
+    /* ===== SUPERPOWER ITEMS & FEATURES GRIDS ===== */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .item-card {
+      background: rgba(12, 7, 26, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .item-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .item-name { font-weight: 900; font-size: 0.98rem; color: var(--gold-bright); }
+    .item-price {
+      background: rgba(46, 232, 138, 0.16);
+      color: var(--green);
+      font-weight: 900;
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .item-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.4; }
+
+    /* ===== STAFF & COMMANDS ===== */
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .staff-card {
+      background: rgba(12, 7, 26, 0.7);
+      border: 2px solid rgba(255, 207, 64, 0.28);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    .staff-card img {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      border: 2px solid var(--gold);
+      image-rendering: pixelated;
+      margin-bottom: 8px;
+      background: #2b1a52;
+    }
+    .staff-card h3 { font-size: 1.05rem; font-weight: 900; color: #fff; }
+    .staff-role { font-size: 0.82rem; font-weight: 800; margin: 4px 0 6px; }
+
+    .cmd-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+    .cmd-pill {
+      background: #0b0618;
+      border: 1px solid rgba(56, 242, 255, 0.3);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cmd-pill code {
+      color: var(--cyan);
+      font-weight: 900;
+      font-size: 0.94rem;
+    }
+
+    /* ===== STICKY BOTTOM FOOTER AD ===== */
+    .bottom-ad-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 950;
+      background: linear-gradient(90deg, #1b0630, #4a0a24, #1b0630);
+      border-top: 3px solid var(--gold);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
+    }
+    .bottom-ad-bar.hidden { display: none; }
+    .bottom-ad-text {
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #fff;
+      cursor: pointer;
+    }
+    .bottom-close {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* ===== RETRO POPUP ADS ===== */
+    .popup-ad {
+      position: fixed;
+      z-index: 1100;
+      width: 300px;
+      background: linear-gradient(160deg, #2b0933, #5e0d25);
+      border: 3px solid var(--gold-bright);
+      border-radius: 14px;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), 0 0 28px rgba(255, 207, 64, 0.45);
+      overflow: hidden;
+      animation: popIn 0.24s cubic-bezier(0.2, 1.3, 0.4, 1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.6) rotate(-5deg); opacity: 0; }
+      to { transform: scale(1) rotate(0); opacity: 1; }
+    }
+    .popup-titlebar {
+      background: linear-gradient(90deg, #ff2448, #ff9900);
+      color: #fff;
+      padding: 7px 10px;
+      font-weight: 900;
+      font-size: 0.78rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: move;
+      user-select: none;
+    }
+    .popup-x {
+      background: #14081f;
+      color: #fff;
+      border: 1px solid #fff;
+      border-radius: 6px;
+      width: 22px;
+      height: 22px;
+      font-weight: 900;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .popup-body {
+      padding: 14px;
+      text-align: center;
+    }
+    .popup-body h4 {
+      color: var(--gold-bright);
+      font-size: 1rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .popup-body p {
+      color: #f8ecff;
+      font-size: 0.84rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .popup-btn {
+      background: linear-gradient(135deg, var(--green), #0bb565);
+      color: #031e10;
+      border: 2px solid #caffdf;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-weight: 900;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* ===== FLOATING MONEY TOAST ===== */
+    .toast {
+      position: fixed;
+      top: 76px;
+      right: 20px;
+      z-index: 1200;
+      background: linear-gradient(135deg, #103824, #1b6640);
+      border: 2px solid var(--green);
+      color: #fff;
+      font-weight: 900;
+      padding: 11px 16px;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    details.adsense-guide {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px dashed rgba(255, 207, 64, 0.45);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    details.adsense-guide summary {
+      cursor: pointer;
+      font-weight: 900;
+      color: var(--gold);
+    }
+    details.adsense-guide pre {
+      background: #090512;
+      color: var(--cyan);
+      padding: 12px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1120px) {
+      .page-grid { grid-template-columns: 1fr; }
+      .ad-rail {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      }
+    }
+    @media (max-width: 720px) {
+      .hero, .mythic-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-art { max-width: 210px; margin: 0 auto; }
+      .hero-badges, .status-row, .stat-chips { justify-content: center; }
+      .leaderboard-ad { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BREAKING AD TICKER -->
+  <div class="ad-ticker" onclick="adClick('Ticker Ad: Royal Casino & Vampire Excalibur!', 15)">
+    <div class="ad-ticker-track">
+      🔥 AD: WIN THE MYTHIC VAMPIRE BLADE AT ROYAL SPAWN CASINO ($23,300+ JACKPOT!) &nbsp;•&nbsp;
+      🩸⚡ NEW!! VAMPIRE EXCALIBUR [SUPREME 255] — +1,000 DMG + MEGA LIFESTEAL! &nbsp;•&nbsp;
+      🛡️ CREEPER INSURANCE: PROTECT YOUR HOUSE WITH /trigger house — 100% GRIEF PROOF! &nbsp;•&nbsp;
+      ⚡ SHADOW BLINK STAFF ONLY $4,500 AT /trigger shop! &nbsp;•&nbsp;
+      🐟 DAMIAN'S COZY FISHING DOCK — MASTER FISHER'S RODS INSIDE! &nbsp;•&nbsp;
+      👑 JOIN JAVA 26.4.1 NOW: edu-equip.tun.ply.gg (NO MODS NEEDED!) &nbsp;•&nbsp;
+    </div>
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <header class="navbar">
+    <a href="#top" class="nav-brand">
+      <img src="assets/server-icon.png" alt="Vanilla Survival Icon" />
+      <span>★ VANILLA SURVIVAL <small style="color:var(--cyan);">26.4.1</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#excalibur">🩸 Vampire Excalibur</a>
+      <a href="#superpowers">⚡ Superpowers</a>
+      <a href="#ads-arcade">📢 Ad Arcade</a>
+      <a href="#features">🎰 Features</a>
+      <a href="#staff">👑 Staff</a>
+    </nav>
+    <div class="nav-ad-controls">
+      <div class="ad-earnings-pill" id="adCashPill">💰 AD CASH: $0.00 (<span id="adClicks">0</span> clicks)</div>
+      <button class="btn-more-ads" onclick="spawnPopupAd()">🚨 MORE ADDDDDDS!</button>
+      <button class="btn-clear-ads" onclick="toggleTurboAds()" id="turboBtn">⚡ Turbo Ads: OFF</button>
+      <button class="btn-clear-ads" onclick="clearPopups()">✖ Clear</button>
+    </div>
+  </header>
+
+  <!-- TOP 728x90 LEADERBOARD AD BANNER -->
+  <div class="leaderboard-wrap" id="top">
+    <div class="leaderboard-ad" id="leaderboardAd" onclick="adClick('Top Leaderboard Banner Ad!', 25)">
+      <div class="lb-left">
+        <div class="lb-emoji" id="lbEmoji">🎰</div>
+        <div>
+          <div><span class="ad-badge">SPONSORED AD 728×90</span></div>
+          <div class="lb-title" id="lbTitle">ROYAL SPAWN CASINO — JACKPOT $23,300+ & MYTHIC CASES!</div>
+          <div class="lb-sub" id="lbSub">Spin for the 🩸 Vampire Blade, Diamond Gear & Huge Cash Prizes right next to Spawn!</div>
+        </div>
+      </div>
+      <div class="lb-cta" id="lbCta">SPIN NOW →</div>
+    </div>
+  </div>
+
+  <!-- 3-COLUMN LAYOUT: LEFT ADS | MAIN SERVER SITE | RIGHT ADS -->
+  <div class="page-grid">
+
+    <!-- LEFT STICKY SKYSCRAPER AD RAIL -->
+    <aside class="ad-rail" aria-label="Left Side Advertisements">
+      <div class="sky-ad crimson" onclick="adClick('Left Skyscraper: Vampire Blade Deal!', 20)">
+        <span class="ad-badge">HOT AD</span>
+        <img class="pixel-art" src="assets/vampire-blade.gif" alt="Vampire Blade" />
+        <h4>🩸 VAMPIRE BLADE</h4>
+        <p>Heals +2 Hearts every mob kill! Sharpness V • Fire II • Looting III • Unbreakable!</p>
+        <span class="sky-cta">ONLY $7,000 →</span>
+      </div>
+
+      <div class="sky-ad emerald" onclick="adClick('Left Skyscraper: Creeper Insurance!', 20)">
+        <span class="ad-badge">AD</span>
+        <div style="font-size:2.4rem;margin:6px 0;">🛡️💥</div>
+        <h4>CREEPER PROOF YOUR HOUSE!</h4>
+        <p>Use <strong>/trigger house</strong> for AI-Verified Grief Protection in 5 seconds!</p>
+        <span class="sky-cta">PROTECT NOW!</span>
+      </div>
+
+      <div class="adsense-slot" onclick="adClick('AdSense Left Skyscraper Slot (160x600)', 10)">
+        <span class="ad-badge">REAL AD SLOT</span>
+        <p style="margin-top:8px;"><strong>160×600 Google AdSense</strong><br/>Ready to paste your real AdSense unit here!</p>
+      </div>
+    </aside>
+
+    <!-- CENTER MAIN CONTENT -->
+    <main class="main-col">
+
+      <!-- HERO SECTION -->
+      <section class="card hero">
+        <img class="hero-art" src="assets/server-artwork.png" alt="Vanilla Survival Server Artwork" />
+        <div>
+          <div class="hero-badges">
+            <span class="pill pill-green">● OPEN SMP</span>
+            <span class="pill pill-gold">JAVA 26.4.1</span>
+            <span class="pill pill-cyan">NO MODS NEEDED</span>
+            <span class="pill pill-crimson">🔥 MAX ADDDDDDS EDITION</span>
+          </div>
+          <h1>VANILLA SURVIVAL SMP</h1>
+          <p class="lead">
+            Donut SMP Economy, Custom Animated Superpower Weapons, Royal Spawn Casino, Quests,
+            Ranks, AI House Protection & a 100% Grief-Free Safe Spawn!
+          </p>
+          <div class="ip-box">
+            <span class="ip-text" id="serverIp">edu-equip.tun.ply.gg</span>
+            <button class="btn-copy" onclick="copyIP()">📋 COPY IP</button>
+          </div>
+          <div class="status-row">
+            <span id="liveStatus"><span class="status-dot"></span><strong>ONLINE</strong> • Java Edition 26.4.1 • Port 25565</span>
+            <span>•</span>
+            <span>🎨 Custom Server Texture Pack Auto-Loads!</span>
+          </div>
+        </div>
+        <div class="banner-strip">
+          <img src="assets/server-banner.gif" alt="Vanilla Survival Animated Banner" />
+        </div>
+      </section>
+
+      <!-- MYTHIC WEAPON SPOTLIGHT: VAMPIRE EXCALIBUR -->
+      <section class="card mythic-box" id="excalibur">
+        <div class="sec-head">
+          <h2>🩸⚡ NEW FUSION WEAPON: VAMPIRE EXCALIBUR [SUPREME 255]</h2>
+          <span class="pill pill-crimson">CUSTOM ANIMATED TEXTURE!</span>
+        </div>
+        <div class="mythic-grid">
+          <div class="sword-pedestal">
+            <img src="assets/vampire-excalibur.gif" alt="Animated Vampire Excalibur Texture" />
+            <div style="font-size:0.78rem;color:var(--gold-bright);font-weight:900;margin-top:6px;">
+              LIVE 8-FRAME ANIMATED TEXTURE
+            </div>
+          </div>
+          <div>
+            <p style="font-size:1rem;line-height:1.55;color:#ffeaf0;">
+              The ultimate fusion of the <strong>Super Sword</strong> and the <strong>🩸 Vampire Blade</strong>!
+              Features a custom 32×32 pulsing crimson-and-gold bat-wing greatsword texture that
+              <strong>every player automatically sees</strong> when joining the server, plus a live swirling
+              crimson-gold particle aura!
+            </p>
+            <div class="stat-chips">
+              <span class="stat-chip">⚔️ +1,000 Attack Damage</span>
+              <span class="stat-chip">✨ All Enchants Lv. 255</span>
+              <span class="stat-chip">🎯 +4 Block Reach</span>
+              <span class="stat-chip">❤️ Mega Lifesteal + Golden Shield</span>
+              <span class="stat-chip">🔥 Live Crimson-Gold Aura</span>
+            </div>
+            <a class="btn-pack" href="https://raw.githubusercontent.com/samarkanov/vanilla-survival-pack/main/vanilla-survival-pack.zip" download>
+              🎨 Download Server Texture Pack (.zip • 10 KB)
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FUNNY INTERACTIVE AD ARCADE (3x 300x250 SPONSORED MEME ADS!) -->
+      <section class="card" id="ads-arcade">
+        <div class="sec-head">
+          <h2>📢 SPONSORED SERVER ADDDDDDDS (CLICK TO EARN FAKE AD CASH!!)</h2>
+          <button class="btn-more-ads" onclick="spawnPopupAd()">💥 POPUP AD STORM!</button>
+        </div>
+        <div class="ad-grid-3">
+          <div class="meme-ad a1" onclick="adClick('Villager Secret Emerald Trick Ad!', 35)">
+            <div>
+              <span class="ad-badge">SPONSORED #1</span>
+              <div style="font-size:2rem;margin:6px 0;">👨‍🌾💎</div>
+              <h3>LOCAL VILLAGERS HATE THIS ONE WEIRD TRICK!!</h3>
+              <p>Turn 128x Cobblestone into <strong>+$400 + 4 ★ Shards</strong> in 2 seconds using <code>/trigger shop</code> Player Orders!</p>
+            </div>
+            <span class="sky-cta">GET RICH FAST →</span>
+          </div>
+
+          <div class="meme-ad a2" onclick="adClick('1,000,000th Visitor Free Starter Kit Ad!', 50)">
+            <div>
+              <span class="ad-badge">SPONSORED #2</span>
+              <div style="font-size:2rem;margin:6px 0;">🎉🎁</div>
+              <h3>CONGRATULATIONS!! YOU ARE VISITOR #1,000,000!!</h3>
+              <p>Step on the Emerald Pad at Safe Spawn (<code>-32, 68, 217</code>) to claim your <strong>100% FREE Starter Kit</strong> + Enchanted Sword!</p>
+            </div>
+            <span class="sky-cta">CLAIM FREE KIT →</span>
+          </div>
+
+          <div class="meme-ad a3" onclick="adClick('Damian Cozy Fishing Dock Ad!', 40)">
+            <div>
+              <span class="ad-badge">SPONSORED #3</span>
+              <div style="font-size:2rem;margin:6px 0;">🎣🐟</div>
+              <h3>FRESH SALMON AT DAMIAN'S COZY FISHING DOCK!!</h3>
+              <p>Grab a <strong>Master Fisher's Rod (Lure 5 + Luck 10)</strong> from the tackle chest & cast East for treasure!</p>
+            </div>
+            <span class="sky-cta">CAST EAST NOW →</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7 LEGENDARY SUPERPOWER ITEMS -->
+      <section class="card" id="superpowers">
+        <div class="sec-head">
+          <h2>⚡ 7 LEGENDARY SUPERPOWER ITEMS (NO MODS!)</h2>
+          <span class="pill pill-gold">BUY IN /trigger shop</span>
+        </div>
+        <div class="items-grid">
+          <div class="item-card">
+            <div class="item-top"><span class="item-name">⚡ Shadow Blink Staff</span><span class="item-price">$4,500</span></div>
+            <p class="item-desc">Right-click to dash-teleport 8 blocks forward safely with portal bursts (2.5s cooldown).</p>
+          </div>
+          <div class="item-card">
+            <div class="item-top"><span class="item-name">🌩 Zeus Lightning Staff</span><span class="item-price">$5,500</span></div>
+            <p class="item-desc">Right-click to smite the nearest monster with REAL thunder & lightning bolts!</p>
+          </div>
+          <div class="item-card">
+            <div class="item-top"><span class="item-name">💖 Healing Crystal Orb</span><span class="item-price">$4,000</span></div>
+            <p class="item-desc">Right-click to heal yourself & nearby teammates with Regeneration III + Shield Hearts!</p>
+          </div>
+          <div class="item-card">
+            <div class="item-top"><span class="item-name">🧲 Super Magnet Charm</span><span class="item-price">$3,500</span></div>
+            <p class="item-desc">Hold in your Offhand to vacuum ALL dropped items & XP within 12 blocks straight to you!</p>
+          </div>
+          <div class="item-card">
+            <div class="item-top"><span class="item-name">🚀 Skywalker Boots</span><span class="item-price">$5,000</span></div>
+            <p class="item-desc">+20% Speed, Auto Step-Up, High Jump, +15 Safe Fall & stylish cloud puff trail!</p>
+          </div>
+          <div class="item-card">
+            <div class="item-top"><span class="item-name">⛏ Mega Haste Pickaxe</span><span class="item-price">$6,000</span></div>
+            <p class="item-desc">Efficiency V, Fortune III, +2 Reach, Unbreakable + passive Haste II & Night Vision!</p>
+          </div>
+          <div class="item-card" style="border-color:rgba(255,36,72,0.55);">
+            <div class="item-top"><span class="item-name" style="color:#ff6b86;">🩸 Vampire Blade</span><span class="item-price">$7,000</span></div>
+            <p class="item-desc">Custom animated crimson fang sword! Sharpness V, Fire II, Looting III + Heals +2 Hearts per kill!</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES & COMMANDS -->
+      <section class="card" id="features">
+        <div class="sec-head">
+          <h2>🎰 SERVER FEATURES & QUICK COMMANDS</h2>
+          <span class="pill pill-cyan">100% VANILLA+ DATAPACK</span>
+        </div>
+        <div class="cmd-list">
+          <div class="cmd-pill"><code>/trigger shop</code><span>Open Donut SMP Hub, Shop, Auction House, Orders & Quests</span></div>
+          <div class="cmd-pill"><code>/trigger casino</code><span>Visit the Royal Spawn Casino & spin Mythic Lucky Cases</span></div>
+          <div class="cmd-pill"><code>/trigger house</code><span>AI-Verified House Protection — grief-proof your base!</span></div>
+          <div class="cmd-pill"><code>/trigger sethome</code><span>Save your personal Overworld base coordinates</span></div>
+          <div class="cmd-pill"><code>/trigger home</code><span>Teleport back to your saved base anytime</span></div>
+          <div class="cmd-pill"><code>/trigger spawn</code><span>Return safely to the Peaceful Mob-Free Spawn Hub</span></div>
+          <div class="cmd-pill"><code>/trigger wild</code><span>Random Wilderness Teleport (RTP) for fresh survival biomes</span></div>
+          <div class="cmd-pill"><code>/trigger starter_kit</code><span>Claim your free survival starter tools & armor</span></div>
+        </div>
+      </section>
+
+      <!-- STAFF ROSTER -->
+      <section class="card" id="staff">
+        <div class="sec-head">
+          <h2>👑 SERVER TEAM</h2>
+          <span class="pill pill-gold">FRIENDLY STAFF</span>
+        </div>
+        <div class="staff-grid">
+          <div class="staff-card">
+            <img src="https://mc-heads.net/avatar/PierreDeKoning/96" alt="PierreDeKoning" onerror="this.src='assets/server-icon.png'" />
+            <h3>PierreDeKoning</h3>
+            <div class="staff-role" style="color:var(--crimson);">{admin} • Server Owner</div>
+            <p class="item-desc">Supreme Creator, Royal Mansion Owner & Vampire Excalibur Forger.</p>
+          </div>
+          <div class="staff-card">
+            <img src="https://mc-heads.net/avatar/DamianCar/96" alt="DamianCar" onerror="this.src='assets/server-icon.png'" />
+            <h3>DamianCar</h3>
+            <div class="staff-role" style="color:var(--cyan);">{moderator} • Moderator</div>
+            <p class="item-desc">Server Moderator, Polar Bear Vacation Home Builder & Master Angler.</p>
+          </div>
+          <div class="staff-card">
+            <img src="https://mc-heads.net/avatar/pierreKoning/96" alt="pierreKoning" onerror="this.src='assets/server-icon.png'" />
+            <h3>pierreKoning</h3>
+            <div class="staff-role" style="color:var(--gold);">{admin} • Co-Admin</div>
+            <p class="item-desc">XP Grinder Champion & Survival Adventurer.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- REAL ADSENSE / AD NETWORK SLOT GUIDE -->
+      <section class="card">
+        <details class="adsense-guide">
+          <summary>💰 Want REAL Money Ads (Google AdSense / A-ADS) when you publish this website online? Click here!</summary>
+          <p style="margin-top:8px;line-height:1.5;">
+            This website already includes dedicated <strong>728×90 Leaderboard</strong>, <strong>160×600 Left/Right Skyscraper</strong>,
+            and <strong>300×250 In-Feed</strong> ad slots! To show real ads once hosted on a public domain (like GitHub Pages or a custom domain),
+            just paste your ad network script (e.g. Google AdSense or crypto/gaming banner network) inside the <code>&lt;head&gt;</code> and replace any <code>.adsense-slot</code> div:
+          </p>
+          <pre>&lt;!-- Example Google AdSense Banner Slot --&gt;
+&lt;script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_ID" crossorigin="anonymous"&gt;&lt;/script&gt;
+&lt;ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-YOUR_ID" data-ad-slot="1234567890" data-ad-format="auto"&gt;&lt;/ins&gt;
+&lt;script&gt;(adsbygoogle = window.adsbygoogle || []).push({});&lt;/script&gt;</pre>
+        </details>
+      </section>
+
+    </main>
+
+    <!-- RIGHT STICKY SKYSCRAPER AD RAIL -->
+    <aside class="ad-rail" aria-label="Right Side Advertisements">
+      <div class="sky-ad" onclick="adClick('Right Skyscraper: Royal Spawn Casino Jackpot!', 30)">
+        <span class="ad-badge">MEGA AD</span>
+        <div style="font-size:2.4rem;margin:6px 0;">🎰💰</div>
+        <h4>ROYAL CASINO JACKPOT</h4>
+        <div class="jackpot-num" id="jackpotDisplay">$23,300</div>
+        <p>Live Roulette, Lucky Cases & High-Roller Chips! Type <strong>/trigger casino</strong>!</p>
+        <span class="sky-cta">PLAY NOW →</span>
+      </div>
+
+      <div class="sky-ad crimson" onclick="adClick('Right Skyscraper: Vampire Excalibur!', 45)">
+        <span class="ad-badge">MYTHIC AD</span>
+        <img class="pixel-art" src="assets/vampire-excalibur.gif" alt="Vampire Excalibur" />
+        <h4>🩸⚡ VAMPIRE EXCALIBUR</h4>
+        <p>+1,000 DMG! All Enchants 255! Animated custom sword texture visible to ALL players!</p>
+        <span class="sky-cta">SEE STATS →</span>
+      </div>
+
+      <div class="sky-ad cyan" onclick="spawnPopupAd()">
+        <span class="ad-badge">CHAOS BUTTON</span>
+        <div style="font-size:2rem;margin:4px 0;">🚨📢</div>
+        <h4>NEED EVEN MORE ADDDDDDS?!</h4>
+        <p>Click here to unleash retro Minecraft pop-up ads everywhere!</p>
+        <span class="sky-cta">SPAWN AD!</span>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- BOTTOM STICKY AD BAR -->
+  <div class="bottom-ad-bar" id="bottomAdBar">
+    <span class="ad-badge">BOTTOM AD</span>
+    <span class="bottom-ad-text" id="bottomAdText" onclick="adClick('Bottom Sticky Ad!', 20)">
+      🔥 FREE DIAMOND* GIVEAWAY AT SPAWN!! (*just mine them with Mega Haste Pickaxe + Super Magnet!) — CLICK TO EARN +$20 AD CASH!
+    </span>
+    <button class="bottom-close" onclick="document.getElementById('bottomAdBar').classList.add('hidden')" title="Close bottom ad">✖</button>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    let adCash = 0;
+    let adClicks = 0;
+    let popupCount = 0;
+    let turboTimer = null;
+
+    const leaderboardAds = [
+      {
+        emoji: "🎰",
+        title: "ROYAL SPAWN CASINO — JACKPOT $23,300+ & MYTHIC CASES!",
+        sub: "Spin for the 🩸 Vampire Blade, Diamond Gear & Huge Cash Prizes right next to Spawn!",
+        cta: "SPIN NOW →"
+      },
+      {
+        emoji: "🩸",
+        title: "NEW!! VAMPIRE EXCALIBUR [SUPREME 255] — +1,000 DMG!",
+        sub: "Animated custom texture + Mega Lifesteal + Live Crimson-Gold Aura visible to all players!",
+        cta: "CHECK IT OUT →"
+      },
+      {
+        emoji: "🛡️",
+        title: "CREEPER BLEW UP YOUR BASE?! GET AI HOUSE SHIELD!",
+        sub: "Run /trigger house to scan & lock your survival cabin against griefing & explosions!",
+        cta: "PROTECT BASE →"
+      },
+      {
+        emoji: "⚡",
+        title: "TIRED OF WALKING?! BUY SKYWALKER ROCKET BOOTS ($5,000)!",
+        sub: "+20% Speed, High Jump, Auto Step-Up & Cloud Trail — available now in /trigger shop!",
+        cta: "OPEN SHOP →"
+      },
+      {
+        emoji: "💰",
+        title: "YOUR REAL GOOGLE ADSENSE BANNER CAN GO RIGHT HERE!",
+        sub: "Standard 728×90 Leaderboard slot — ready for real ads whenever you host this site live!",
+        cta: "LEARN HOW →"
+      }
+    ];
+
+    const bottomAds = [
+      "🔥 FREE DIAMONDS* AT SPAWN!! (*just mine them fast with Mega Haste Pickaxe + Super Magnet!) — CLICK FOR +$20!",
+      "🐉 WARNING: SHADOW TITAN WORLD BOSS SPOTTED NEAR SPAWN!! Grab Vampire Excalibur NOW!",
+      "🏠 SPONSORED BY PIERRE'S ROYAL MANSION — 2 Floors, Towers & Pool in Back! Join edu-equip.tun.ply.gg!",
+      "🎣 DAMIAN'S COZY FISHING DOCK — Cast East for Enchanted Treasure & Master Fisher's Rods!"
+    ];
+
+    const popupTemplates = [
+      {
+        bar: "🚨 HOT MINECRAFT AD #1",
+        title: "🎉 YOU ARE THE 1,000,000th PLAYER!",
+        body: "Click below to claim 1x Legendary Dirt Block (and +$50 Fake Ad Cash)!!",
+        btn: "CLAIM 1 DIRT BLOCK (+$50)"
+      },
+      {
+        bar: "💥 URGENT CREEPER ALERT!",
+        title: "Sssssss... NICE HOUSE YOU GOT THERE!",
+        body: "Don't let your 38 Diamonds despawn! Type /trigger house for instant AI House Protection!",
+        btn: "GET CREEPER INSURANCE (+$50)"
+      },
+      {
+        bar: "🎰 ROYAL CASINO FLASH AD",
+        title: "SPIN THE MYTHIC CASE RIGHT NOW!",
+        body: "99% of players quit right before winning the 🩸 Vampire Blade + $4,000!! (jk play safe)",
+        btn: "FEELING LUCKY! (+$50)"
+      },
+      {
+        bar: "🩸⚡ VAMPIRE EXCALIBUR PROMO",
+        title: "ONE-SHOT THE ENDER DRAGON!",
+        body: "Custom animated 32×32 crimson-gold texture auto-loads when you join edu-equip.tun.ply.gg!",
+        btn: "COPY SERVER IP (+$50)",
+        copy: true
+      },
+      {
+        bar: "👨‍🌾 VILLAGER SPONSORED AD",
+        title: "HMMM!! 64 EMERALDS FOR 1 WHEAT?!",
+        body: "Skip scammy villagers — use /trigger shop for Donut SMP Auction House & Orders!",
+        btn: "HMMM YES! (+$50)"
+      },
+      {
+        bar: "⚡ SUPERPOWER SALE!!",
+        title: "ZEUS'S LIGHTNING STAFF — 0% OFF!",
+        body: "Still $5,500, still awesome! Summon REAL lightning bolts on mobs!",
+        btn: "SMITE MOBS (+$50)"
+      }
+    ];
+
+    let lbIdx = 0;
+    setInterval(() => {
+      lbIdx = (lbIdx + 1) % leaderboardAds.length;
+      const ad = leaderboardAds[lbIdx];
+      document.getElementById("lbEmoji").textContent = ad.emoji;
+      document.getElementById("lbTitle").textContent = ad.title;
+      document.getElementById("lbSub").textContent = ad.sub;
+      document.getElementById("lbCta").textContent = ad.cta;
+    }, 5200);
+
+    let botIdx = 0;
+    setInterval(() => {
+      botIdx = (botIdx + 1) % bottomAds.length;
+      document.getElementById("bottomAdText").textContent = bottomAds[botIdx];
+    }, 6500);
+
+    // Live ticking casino jackpot number
+    let jackpot = 23300;
+    setInterval(() => {
+      jackpot += Math.floor(Math.random() * 19) + 3;
+      document.getElementById("jackpotDisplay").textContent = "$" + jackpot.toLocaleString();
+    }, 2400);
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function adClick(label, reward) {
+      adClicks += 1;
+      adCash += reward;
+      document.getElementById("adCashPill").innerHTML =
+        `💰 AD CASH: $${adCash.toFixed(2)} (<span id="adClicks">${adClicks}</span> clicks)`;
+      showToast(`🤑 +$${reward} Ad Revenue! (${label})`);
+    }
+
+    function copyIP() {
+      const ip = "edu-equip.tun.ply.gg";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ip).catch(() => {});
+      }
+      showToast("✅ Copied IP: edu-equip.tun.ply.gg — See you in Java 26.4.1!");
+    }
+
+    function spawnPopupAd() {
+      const existing = document.querySelectorAll(".popup-ad");
+      if (existing.length >= 10) {
+        showToast("🚨 MAX 10 POPUP ADDDDDDS ON SCREEN! Close some first!");
+        return;
+      }
+      const tpl = popupTemplates[popupCount % popupTemplates.length];
+      popupCount++;
+      const el = document.createElement("div");
+      el.className = "popup-ad";
+      const maxX = Math.max(20, window.innerWidth - 330);
+      const maxY = Math.max(90, window.innerHeight - 280);
+      const rx = Math.floor(20 + Math.random() * (maxX - 20));
+      const ry = Math.floor(85 + Math.random() * (maxY - 85));
+      el.style.left = rx + "px";
+      el.style.top = ry + "px";
+
+      el.innerHTML = `
+        <div class="popup-titlebar">
+          <span>${tpl.bar}</span>
+          <button class="popup-x" title="Close Ad">✖</button>
+        </div>
+        <div class="popup-body">
+          <h4>${tpl.title}</h4>
+          <p>${tpl.body}</p>
+          <button class="popup-btn">${tpl.btn}</button>
+        </div>
+      `;
+
+      el.querySelector(".popup-x").onclick = () => el.remove();
+      el.querySelector(".popup-btn").onclick = () => {
+        adClick(tpl.title, 50);
+        if (tpl.copy) copyIP();
+        el.remove();
+      };
+
+      // Drag popup by titlebar
+      const bar = el.querySelector(".popup-titlebar");
+      bar.onmousedown = (e) => {
+        if (e.target.classList.contains("popup-x")) return;
+        const startX = e.clientX - el.offsetLeft;
+        const startY = e.clientY - el.offsetTop;
+        const onMove = (ev) => {
+          el.style.left = (ev.clientX - startX) + "px";
+          el.style.top = (ev.clientY - startY) + "px";
+        };
+        const onUp = () => {
+          window.removeEventListener("mousemove", onMove);
+          window.removeEventListener("mouseup", onUp);
+        };
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("mouseup", onUp);
+      };
+
+      document.body.appendChild(el);
+    }
+
+    function clearPopups() {
+      document.querySelectorAll(".popup-ad").forEach(e => e.remove());
+      if (turboTimer) toggleTurboAds();
+      showToast("🧹 Cleared all popup ads!");
+    }
+
+    function toggleTurboAds() {
+      const btn = document.getElementById("turboBtn");
+      if (turboTimer) {
+        clearInterval(turboTimer);
+        turboTimer = null;
+        btn.textContent = "⚡ Turbo Ads: OFF";
+        showToast("🛑 Turbo Ad Mode OFF");
+      } else {
+        spawnPopupAd();
+        turboTimer = setInterval(spawnPopupAd, 4500);
+        btn.textContent = "🔥 Turbo Ads: ON!";
+        showToast("🚨 TURBO ADDDDDD MODE ON!! Popups every 4.5s!");
+      }
+    }
+
+    // Try live Minecraft server status lookup (non-blocking)
+    fetch("https://api.mcsrvstat.us/3/edu-equip.tun.ply.gg")
+      .then(r => r.json())
+      .then(data => {
+        const el = document.getElementById("liveStatus");
+        if (data && data.online) {
+          const online = data.players ? data.players.online : 0;
+          const max = data.players ? data.players.max : 50;
+          el.innerHTML = `<span class="status-dot"></span><strong>ONLINE</strong> • ${online}/${max} Players Playing • Java 26.4.1`;
+        }
+      })
+      .catch(() => {});
+
+    // Cheeky welcome popup ad 2 seconds after opening!
+    setTimeout(() => spawnPopupAd(), 2000);
+  </script>
+</body>
+</html>
